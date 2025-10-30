@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Casamento 💜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="pedido">
+  <div class="container">
+    <h1>💍 O Grande Momento 💍</h1>
+    <p>Desde o dia em que te conheci, minha vida mudou completamente, eu pude ver que sempre posso contar com o amor da minha vida, então coloco na mão de Deus  ...  
+    Você é meu amor, minha paz, meu tudo.  
+    Então, chegou a hora da pergunta mais importante...</p>
+
+    <h2>💜 Você quer casar comigo? 💜</h2>
+
+    <div class="botoes">
+      <button onclick="responder('sim')">Sim 💜</button>
+      <button onclick="responder('nao')">Não 😢</button>
+    </div>
+
+    <p id="resposta"></p>
+  </div>
+
+  <script>
+    function responder(opcao) {
+      const msg = document.getElementById("resposta");
+      if (opcao === "sim") {
+        msg.innerHTML = "💜 Eu sabia!!! Agora somos eu você para sempre minha princesa 💍💜";
+      } else {
+        msg.innerHTML = "😢 Tudo bem... mas ainda te amo 💜";
+      }
+    }
+  </script>
+</body>
+</html>

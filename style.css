@@ -1,0 +1,210 @@
+/* Importando fontes românticas e modernas */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&display=swap');
+
+/* ======== Estilo base ======== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #5b0eeb, #b86bff, #d19aff);
+  background-size: 300% 300%;
+  animation: gradientMove 8s ease infinite;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  transition: background 1s ease-in-out;
+  overflow-x: hidden;
+}
+
+/* Animação de gradiente */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container central */
+.container {
+  max-width: 650px;
+  width: 90%;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* Animação de entrada suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Títulos */
+h1, h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8em;
+  color: #ffe3ff;
+  text-shadow: 0 0 12px rgba(255, 150, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+/* Parágrafos */
+p {
+  font-size: 1.1em;
+  line-height: 1.6em;
+  margin-bottom: 25px;
+  color: #fff;
+}
+
+/* Botões */
+button {
+  background: linear-gradient(135deg, #a64af1, #d47eff);
+  border: none;
+  color: white;
+  padding: 14px 30px;
+  margin: 10px;
+  font-size: 1em;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+  background: linear-gradient(135deg, #b86bff, #c97aff);
+}
+
+/* Perguntas */
+.pergunta {
+  text-align: left;
+  margin: 20px 0;
+  padding: 10px;
+  border-left: 4px solid #ffe3ff;
+}
+
+/* Alternativas */
+label {
+  display: block;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+label:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(5px);
+}
+
+input[type="radio"] {
+  accent-color: #ffb3ff;
+  margin-right: 8px;
+}
+
+/* Botões de escolha (pedido) */
+.botoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Mensagem final */
+#resposta, #mensagem {
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 1.2em;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* ======== Efeitos decorativos ======== */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  top: 10%;
+  left: 15%;
+  border-radius: 50%;
+  animation: floatLight 10s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+  bottom: 10%;
+  right: 10%;
+  border-radius: 50%;
+  animation: floatLight 12s ease-in-out infinite alternate-reverse;
+  z-index: 0;
+}
+
+@keyframes floatLight {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-20px) scale(1.1); }
+}
+
+/* Garante que o conteúdo fique acima do brilho */
+.container, h1, h2, p, button, label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ======== Responsividade ======== */
+@media (max-width: 768px) {
+  .container {
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  h1, h2 {
+    font-size: 2.2em;
+  }
+
+  p {
+    font-size: 1em;
+  }
+
+  button {
+    width: 100%;
+    font-size: 1.05em;
+    padding: 12px;
+  }
+
+  label {
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 480px) {
+  h1, h2 {
+    font-size: 1.9em;
+  }
+
+  .container {
+    padding: 20px 15px;
+  }
+
+  p {
+    font-size: 0.95em;
+  }
+
+  button {
+    font-size: 1em;
+  }
+}

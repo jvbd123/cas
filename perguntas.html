@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perguntas do Amor 💜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="perguntas">
+  <div class="container">
+    <h1>💜 Desafio do Amor 💜</h1>
+    <p>Responda corretamente as perguntas abaixo. Cuidado, você só pode errar 3 vezes!</p>
+    <form id="quizForm">
+      <div class="pergunta">
+        <h3>1️⃣ Onde nos conhecemos?</h3>
+        <label><input type="radio" name="q1" value="a"> No trabalho</label>
+        <label><input type="radio" name="q1" value="b"> Na escola</label>
+        <label><input type="radio" name="q1" value="c"> Na van </label>
+      </div>
+
+      <div class="pergunta">
+        <h3>2️⃣ Qual é o meu apelido carinhoso pra você?</h3>
+        <label><input type="radio" name="q2" value="a"> Amor</label>
+        <label><input type="radio" name="q2" value="b">Minha Princesa </label>
+        <label><input type="radio" name="q2" value="c"> Doida</label>
+      </div>
+
+      <div class="pergunta">
+        <h3>3️⃣ Qual foi o mês que começamos a namorar?</h3>
+        <label><input type="radio" name="q3" value="a"> Janeiro</label>
+        <label><input type="radio" name="q3" value="b"> Abril</label>
+        <label><input type="radio" name="q3" value="c"> Outubro</label>
+      </div>
+
+      <div class="pergunta">
+        <h3>4️⃣ Qual é a data do meu aniversário ?</h3>
+        <label><input type="radio" name="q4" value="a"> 09/03/2007</label>
+        <label><input type="radio" name="q4" value="b"> 08/03/2007</label>
+        <label><input type="radio" name="q4" value="c"> 06/09/2007</label>
+      </div>
+
+      <div class="pergunta">
+        <h3>5️⃣ Oque somos um pro outro?</h3>
+        <label><input type="radio" name="q5" value="a"> Futuro</label>
+        <label><input type="radio" name="q5" value="b"> Desconhecidos</label>
+        <label><input type="radio" name="q5" value="c"> Parceiros</label>
+      </div>
+
+      <button type="button" onclick="validarRespostas()">Enviar 💜</button>
+    </form>
+    <p id="mensagem"></p>
+  </div>
+
+  <script>
+    const respostasCorretas = { q1: "c", q2: "b", q3: "b", q4: "a", q5: "a" };
+    let erros = 0;
+
+    function validarRespostas() {
+      const form = document.getElementById("quizForm");
+      const dados = new FormData(form);
+      let acertos = 0;
+      erros = 0;
+
+      for (const [pergunta, resposta] of Object.entries(respostasCorretas)) {
+        if (dados.get(pergunta) === resposta) {
+          acertos++;
+        } else {
+          erros++;
+        }
+      }
+
+      const msg = document.getElementById("mensagem");
+
+      if (erros >= 3) {
+        msg.innerHTML = "💔 Você errou 3 vezes... Casamento cancelado 😢";
+        msg.style.color = "#ffb3d9";
+        document.querySelector("button").disabled = true;
+      } else if (acertos === 5) {
+        window.location.href = "pedido.html";
+      } else {
+        msg.innerHTML = `Você acertou ${acertos}/5. Continue tentando! 💜`;
+      }
+    }
+  </script>
+</body>
+</html>
